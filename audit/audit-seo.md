@@ -54,3 +54,7 @@ Priorités : **1** = empêche l'indexation · **2** = nuit au classement ou à l
 | `/mentions-legales` | 66 |  | 100 |  | 100 |  |
 
 Rapports exportés : `audit/lighthouse-avant-*.html` et `audit/lighthouse-apres-*.html`.
+
+## 4. Plan de corrections
+
+Le détail de chaque correction (textes proposés, fichiers concernés, messages de commit) est dans `audit/plan-corrections-seo.md`. Priorité 1 : constats 1 à 3, corrigés. Priorité 2 : corrections A à H. Priorité 3 : corrections I à K. La colonne « Correction apportée » de la section 2 est complétée au fur et à mesure des commits.
