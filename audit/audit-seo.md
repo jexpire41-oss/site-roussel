@@ -58,7 +58,6 @@ Priorités : **1** = empêche l'indexation · **2** = nuit au classement ou à l
 
 Mesures « après » faites le 2 décembre 2026 en navigation privée, après toutes les corrections. Le SEO et l'accessibilité sont à 100 sur les six pages, et les performances de 99 à 100. La page bouquets, mesurée entre 74 et 78 tant que ses cartes étaient ajoutées par JavaScript, passe à 99 une fois les cartes écrites dans le HTML (constat 14).
 
-Rapports exportés : `audit/lighthouse-avant-*.html` et `audit/lighthouse-apres-*.html`.
 
 ## 4. Plan de corrections
 
