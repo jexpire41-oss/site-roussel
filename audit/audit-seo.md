@@ -18,9 +18,9 @@ Ce que tapent les clients de Madame Roussel : des gens de Blois et des communes 
 
 | # | Page | Constat | Preuve | Priorité | Correction apportée |
 |---|---|---|---|---|---|
-| 1 | index.html | La page demande de ne pas être indexée (`noindex, nofollow`) | `index.html` l. 8 : `<meta name="robots" content="noindex, nofollow">` | 1 | à faire |
-| 2 | Tout le site | `robots.txt` interdit l'exploration de toutes les pages (consigne de préproduction) | `robots.txt` l. 1-3 : `Disallow: /` pour `User-agent: *` | 1 | à faire |
-| 3 | index.html | Le canonical désigne l'adresse de préproduction comme version de référence | `index.html` l. 9 : `href="https://preprod.fleurs-roussel.fr/"` | 1 | à faire |
+| 1 | index.html | La page demande de ne pas être indexée (`noindex, nofollow`) | `index.html` l. 8 : `<meta name="robots" content="noindex, nofollow">` | 1 | Ligne 8 supprimée : la page est de nouveau indexable |
+| 2 | Tout le site | `robots.txt` interdit l'exploration de toutes les pages (consigne de préproduction) | `robots.txt` l. 1-3 : `Disallow: /` pour `User-agent: *` | 1 | `Disallow:` laissé vide, ligne de commentaire retirée : tout le site peut être exploré |
+| 3 | index.html | Le canonical désigne l'adresse de préproduction comme version de référence | `index.html` l. 9 : `href="https://preprod.fleurs-roussel.fr/"` | 1 | Adresse remplacée par `https://fleurs-roussel.fr/` |
 | 4 | index.html | Titre trop générique, sans la requête visée (7 caractères) | `index.html` l. 6 : `<title>Accueil</title>` | 2 | à faire |
 | 5 | bouquets, ateliers, livraison | Même titre sur trois pages, qui ne les distingue pas (14 caractères) | l. 6 de chaque page : `<title>Fleurs Roussel</title>` | 2 | à faire |
 | 6 | contact, mentions-legales | Titres très courts, sans mot-clé ni nom du site | `<title>Contact</title>` ; `<title>Mentions légales</title>` | 3 | à faire |
