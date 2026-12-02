@@ -47,11 +47,13 @@ Priorités : **1** = empêche l'indexation · **2** = nuit au classement ou à l
 | Page | SEO avant | SEO après | Accessibilité avant | Accessibilité après | Performances avant | Performances après |
 |---|---|---|---|---|---|---|
 | `/` (accueil) | 58 | 100 | 91 | 100 | 71 | 99 |
-| `/bouquets` | 66 | 100 | 98 | 100 | 78 | 76 à 78 |
+| `/bouquets` | 66 | 100 | 98 | 100 | 78 | 75 |
 | `/ateliers` | 66 | 100 | 100 | 100 | 100 | 100 |
 | `/livraison` | 66 | 100 | 98 | 100 | 100 | 100 |
 | `/contact` | 66 | 100 | 100 | 100 | 100 | 100 |
 | `/mentions-legales` | 66 | 100 | 100 | 100 | 100 | 100 |
+
+Mesures « après » faites le 2 décembre 2026 en navigation privée, après toutes les corrections. Le SEO et l'accessibilité sont à 100 sur les six pages. Les performances sont de 99 à 100, sauf la page bouquets (75, mesurée entre 74 et 78 sur quatre passages) : c'est la seule dont le contenu est chargé par JavaScript (constat 14).
 
 Rapports exportés : `audit/lighthouse-avant-*.html` et `audit/lighthouse-apres-*.html`.
 
