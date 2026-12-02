@@ -1,0 +1,56 @@
+# Audit SEO — Fleurs Roussel (Blois)
+
+> Site : fleurs-roussel.fr · Auditeur : Christophe Leroy · Date de début : 2 décembre 2026
+
+## 1. Requêtes visées
+
+Ce que tapent les clients de Madame Roussel : des gens de Blois et des communes voisines, qui cherchent un fleuriste, une livraison, un bouquet pour une occasion, ou un atelier.
+
+| # | Requête tapée | Intention du client | Page visée | D'où ça vient |
+|---|---|---|---|---|
+| 1 | fleuriste Blois | trouver une boutique proche | `index.html` | la requête sur laquelle la nouvelle boutique passe devant |
+| 2 | livraison de fleurs Blois | faire livrer à quelqu'un | `livraison.html` | citée dans le message : beaucoup de clientes appellent après l'avoir tapée |
+| 3 | bouquet obsèques Blois | besoin urgent, occasion triste | `bouquets.html` | les obsèques font partie de ses ventes |
+| 4 | bouquet fête des mères Blois | acheter pour une occasion précise | `bouquets.html` | la fête des mères fait partie de ses occasions |
+| 5 | atelier composition florale Blois | apprendre à composer un bouquet | `ateliers.html` | les ateliers du samedi plaisent, elle veut en proposer plus |
+
+## 2. Constats
+
+| # | Page | Constat | Preuve | Priorité | Correction apportée |
+|---|---|---|---|---|---|
+| 1 | index.html | La page demande de ne pas être indexée (`noindex, nofollow`) | `index.html` l. 8 : `<meta name="robots" content="noindex, nofollow">` | 1 | à faire |
+| 2 | Tout le site | `robots.txt` interdit l'exploration de toutes les pages (consigne de préproduction) | `robots.txt` l. 1-3 : `Disallow: /` pour `User-agent: *` | 1 | à faire |
+| 3 | index.html | Le canonical désigne l'adresse de préproduction comme version de référence | `index.html` l. 9 : `href="https://preprod.fleurs-roussel.fr/"` | 1 | à faire |
+| 4 | index.html | Titre trop générique, sans la requête visée (7 caractères) | `index.html` l. 6 : `<title>Accueil</title>` | 2 | à faire |
+| 5 | bouquets, ateliers, livraison | Même titre sur trois pages, qui ne les distingue pas (14 caractères) | l. 6 de chaque page : `<title>Fleurs Roussel</title>` | 2 | à faire |
+| 6 | contact, mentions-legales | Titres très courts, sans mot-clé ni nom du site | `<title>Contact</title>` ; `<title>Mentions légales</title>` | 3 | à faire |
+| 7 | Les 6 pages | Même meta description sur toutes les pages, trop courte (40 caractères au lieu de 120 à 155) | l. 7 de chaque page : `Bienvenue sur le site de Fleurs Roussel.` | 2 | à faire |
+| 8 | Les 6 pages | Pas de balises Open Graph (aperçu de partage sans titre, description ni image) | Aucune balise `og:` dans le `<head>` des 6 pages | 2 | à faire |
+| 9 | index.html | 3 balises `<h1>` sur la page (le mémo en demande une seule) | `index.html` l. 22 (nom du site), l. 44 (titre principal), l. 61 (« Les bouquets de la semaine ») | 2 | à faire |
+| 10 | Les 5 autres pages | 2 balises `<h1>` par page : le nom du site, repris dans l'en-tête, puis le titre de la page | l. 20 (nom du site) et l. 40 ou 41 (titre de la page) dans chaque fichier | 2 | à faire |
+| 11 | index.html | Image principale sans texte alternatif | `index.html` l. 55 : `<img src="images/accueil.jpg" class="w-full rounded-3xl">` (sans `alt`) | 2 | à faire |
+| 12 | index.html | Image principale trop lourde et sans dimensions (provoque des décalages à l'affichage) | `images/accueil.jpg` : 3,9 Mo ; pas de `width` ni de `height` l. 55 ; Performances 71 | 2 | à faire |
+| 13 | index.html, livraison.html | Liens au texte peu explicite (« en savoir plus », « cliquez ici ») | `index.html` l. 125 et l. 148 ; `livraison.html` l. 60 | 2 | à faire |
+| 14 | bouquets.html | La liste des bouquets est vide dans le HTML : elle est ajoutée par JavaScript | `bouquets.html` l. 48 : `<ul id="liste-bouquets"></ul>` rempli par `js/catalogue.js` à partir de `data/bouquets.json` | 2 | à faire |
+| 15 | Boutique (toutes les pages) | Deux numéros de téléphone différents pour la même boutique | Pied de page : `02 54 00 00 00` (ex. `index.html` l. 165, `contact.html` l. 70) ; page contact : `02 54 78 12 30` (`contact.html` l. 52) | 2 | à faire |
+| 16 | index.html | Hiérarchie des titres incohérente : des `<h3>` apparaissent avant tout `<h2>`, puis la page repasse en `<h2>` puis `<h3>` | l. 69, 82, 95 (`<h3>` des trois bouquets, sans `<h2>` au-dessus) ; l. 111 `<h2>` ; l. 117, 124, 131 `<h3>` ; l. 143 `<h2>` | 2 | à faire |
+| 17 | livraison.html | Les sous-titres sont des `<h4>` directement sous le `<h1>` (niveaux `<h2>` et `<h3>` sautés) | `livraison.html` l. 45, 56, 59 : « Zones et tarifs », « Délais », « Une autre commune ? » | 2 | à faire |
+| 18 | bouquets.html | Les noms de bouquets sont des `<h3>` ajoutés par JavaScript sous un `<h1>`, sans `<h2>` intermédiaire | `js/catalogue.js` l. 18 : `<h3>${bouquet.nom}</h3>` | 3 | à faire |
+| 19 | Tout le site | Pas de `sitemap.xml` | Aucun fichier `sitemap.xml` à la racine du projet | 3 | à faire |
+| 20 | Tout le site | Pas de données structurées (JSON-LD, type `Florist`) | Aucune balise `application/ld+json` dans les 6 pages | 3 | à faire |
+| 21 | Les 5 autres pages | Pas de balise canonical | Aucune balise `rel="canonical"` dans le `<head>` de ces pages | 3 | à faire |
+
+Priorités : **1** = empêche l'indexation · **2** = nuit au classement ou à l'aperçu · **3** = amélioration.
+
+## 3. Scores Lighthouse (mobile)
+
+| Page | SEO avant | SEO après | Accessibilité avant | Accessibilité après | Performances avant | Performances après |
+|---|---|---|---|---|---|---|
+| `/` (accueil) | 58 |  | 91 |  | 71 |  |
+| `/bouquets` | 66 |  | 98 |  | 78 |  |
+| `/ateliers` | 66 |  | 100 |  | 100 |  |
+| `/livraison` | 66 |  | 98 |  | 100 |  |
+| `/contact` | 66 |  | 100 |  | 100 |  |
+| `/mentions-legales` | 66 |  | 100 |  | 100 |  |
+
+Rapports exportés : `audit/lighthouse-avant-*.html` et `audit/lighthouse-apres-*.html`.
