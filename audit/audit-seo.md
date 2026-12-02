@@ -31,7 +31,7 @@ Ce que tapent les clients de Madame Roussel : des gens de Blois et des communes 
 | 11 | index.html | Image principale sans texte alternatif | `index.html` l. 55 : `<img src="images/accueil.jpg" class="w-full rounded-3xl">` (sans `alt`) | 2 | `alt` ajouté (« Illustration d'un bouquet de fleurs colorées… ») sur l'image principale |
 | 12 | index.html | Image principale trop lourde et sans dimensions (provoque des décalages à l'affichage) | `images/accueil.jpg` : 3,9 Mo ; pas de `width` ni de `height` l. 55 ; Performances 71 | 2 | Image redimensionnée de 4000 × 4000 (3,9 Mo) à 1200 × 1200 (52 Ko), `width` et `height` renseignés |
 | 13 | index.html, livraison.html | Liens au texte peu explicite (« en savoir plus », « cliquez ici ») | `index.html` l. 125 et l. 148 ; `livraison.html` l. 60 | 2 | Liens renommés : « les conditions de livraison » (`index.html`), « consultez la page des ateliers » (`index.html`), « contactez la boutique » (`livraison.html`) |
-| 14 | bouquets.html | La liste des bouquets est vide dans le HTML : elle est ajoutée par JavaScript | `bouquets.html` l. 48 : `<ul id="liste-bouquets"></ul>` rempli par `js/catalogue.js` à partir de `data/bouquets.json` | 2 | Cartes écrites directement dans `bouquets.html` (12 `<li>` visibles sans JavaScript) ; `js/catalogue.js` ne fait plus que masquer ou afficher les cartes selon le filtre ; boutons de filtre aussi écrits dans le HTML |
+| 14 | bouquets.html | La liste des bouquets est vide dans le HTML : elle est ajoutée par JavaScript | `bouquets.html` l. 48 : `<ul id="liste-bouquets"></ul>` rempli par `js/catalogue.js` à partir de `data/bouquets.json` | 2 | Cartes écrites directement dans `bouquets.html` (12 `<li>` visibles sans JavaScript) ; `js/catalogue.js` ne fait plus que masquer ou afficher les cartes selon le filtre ; boutons de filtre aussi écrits dans le HTML. Lighthouse sur `/bouquets` : Performances 74 à 78 avant, 99 après |
 | 15 | Boutique (toutes les pages) | Deux numéros de téléphone différents pour la même boutique | Pied de page : `02 54 00 00 00` (ex. `index.html` l. 165, `contact.html` l. 70) ; page contact : `02 54 78 12 30` (`contact.html` l. 52) | 2 | Numéro unique `02 54 00 00 00` (celui du message de la cliente) sur tout le site : page contact corrigée, texte et lien `tel:` |
 | 16 | index.html | Hiérarchie des titres incohérente : des `<h3>` apparaissent avant tout `<h2>`, puis la page repasse en `<h2>` puis `<h3>` | l. 69, 82, 95 (`<h3>` des trois bouquets, sans `<h2>` au-dessus) ; l. 111 `<h2>` ; l. 117, 124, 131 `<h3>` ; l. 143 `<h2>` | 2 | Ordre h1, h2, h3, h2, h3, h2 sur l'accueil : plus de `<h3>` avant un `<h2>` |
 | 17 | livraison.html | Les sous-titres sont des `<h4>` directement sous le `<h1>` (niveaux `<h2>` et `<h3>` sautés) | `livraison.html` l. 45, 56, 59 : « Zones et tarifs », « Délais », « Une autre commune ? » | 2 | Les trois `<h4>` (l. 45, 56, 59) passent en `<h2>` |
@@ -50,13 +50,13 @@ Priorités : **1** = empêche l'indexation · **2** = nuit au classement ou à l
 | Page | SEO avant | SEO après | Accessibilité avant | Accessibilité après | Performances avant | Performances après |
 |---|---|---|---|---|---|---|
 | `/` (accueil) | 58 | 100 | 91 | 100 | 71 | 99 |
-| `/bouquets` | 66 | 100 | 98 | 100 | 78 | 75 |
+| `/bouquets` | 66 | 100 | 98 | 100 | 78 | 99 |
 | `/ateliers` | 66 | 100 | 100 | 100 | 100 | 100 |
 | `/livraison` | 66 | 100 | 98 | 100 | 100 | 100 |
 | `/contact` | 66 | 100 | 100 | 100 | 100 | 100 |
 | `/mentions-legales` | 66 | 100 | 100 | 100 | 100 | 100 |
 
-Mesures « après » faites le 2 décembre 2026 en navigation privée, après toutes les corrections. Le SEO et l'accessibilité sont à 100 sur les six pages. Les performances sont de 99 à 100, sauf la page bouquets (75, mesurée entre 74 et 78 sur quatre passages) : c'est la seule dont le contenu est chargé par JavaScript (constat 14).
+Mesures « après » faites le 2 décembre 2026 en navigation privée, après toutes les corrections. Le SEO et l'accessibilité sont à 100 sur les six pages, et les performances de 99 à 100. La page bouquets, mesurée entre 74 et 78 tant que ses cartes étaient ajoutées par JavaScript, passe à 99 une fois les cartes écrites dans le HTML (constat 14).
 
 Rapports exportés : `audit/lighthouse-avant-*.html` et `audit/lighthouse-apres-*.html`.
 
