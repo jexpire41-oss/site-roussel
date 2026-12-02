@@ -67,8 +67,8 @@ Commit : `perf(seo): alléger l'image de l'accueil et renseigner alt, width, hei
 | Fichier | Avant | Après |
 |---|---|---|
 | `index.html` l. 125 | en savoir plus | les conditions de livraison |
-| `index.html` l. 148 | cliquez ici | réserver une place à un atelier |
-| `livraison.html` l. 60 | cliquez ici | nous contacter |
+| `index.html` l. 148 | cliquez ici | consultez la page des ateliers |
+| `livraison.html` l. 60 | cliquez ici | contactez la boutique |
 
 Commit : `fix(seo): textes de liens explicites`
 

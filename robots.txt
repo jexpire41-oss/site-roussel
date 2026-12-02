@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://fleurs-roussel.fr/sitemap.xml
